@@ -8,13 +8,27 @@ struct Node{
 	string elemento{};	
 	
 	
-	Node* esq;
-	Node* dir;
+	Node* esq = nullptr;
+	Node* dir = nullptr;
 };
 
 Node* monta_arvore(string serie, int& i){
     Node* atual = new Node();
     
+    if (serie[i] == '['){
+        i++;
+        atual->esq = monta_arvore(serie, i);
+    }
+    if (serie[i]  == '('){
+        i++;
+        while(serie[i] != ')'){
+            atual->elemento += atual->elemento + serie[i];
+            i++;
+        }
+        i++;
+    }
+    
+
 
 }
 
