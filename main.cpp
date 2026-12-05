@@ -1,10 +1,11 @@
 #include <iostream>
-#include <string>
+#include <functional>
+#include <cmath>
 using namespace std;
 
 
-
-struct Node{
+/* Deixo pra Outro dia */
+/*struct Node{
 	string elemento{};	
 	
 	
@@ -30,15 +31,69 @@ Node* monta_arvore(string serie, int& i){
     
 
 
+}*/
+
+double sequencia_nao_convergente(int n){
+    return 1.0/((n*10)+1000);
+}
+double sequencia_convergente(int n){
+    return 1.0/pow(n, 1.5);
+}
+bool* verifica_convergencia(function<double(int)>* sequencias, int tam){
+    bool* resultados = new bool[tam];
+    double* somas = new double[tam];
+    double soma_convergente = 0;
+    double soma_nao_convergente = 0;
+    for (int i =0; i < tam; i++){
+        somas[i] = 0;
+    }
+
+    for (int n = 1; n <= 100000000; n++){
+        soma_convergente += sequencia_convergente(n);
+        soma_nao_convergente += sequencia_nao_convergente(n);
+        for(int i = 0; i <tam; i++){
+            somas[i] += sequencias[i](n);
+        }
+    }
+    cout << soma_convergente << endl;
+    cout << soma_nao_convergente << endl;
+
+    for (int i = 0; i < tam; i++){
+        cout<< somas[i] << endl;
+        if (somas[i] >= soma_nao_convergente){
+            resultados[i] = false;
+        }else if (somas[i] <= soma_convergente){
+            resultados[i] = true;
+        }else{
+            cout << "Teste falhou para serie " << i << endl; 
+        }
+    }
+
+    return resultados;
 }
 
 
 int main(){
-    string serie = "";
-
-    cout << "Informe a serie" << endl;
-    cin >> serie;
+    int tam = 2;
+    function<double(int)>* sequencias =  new function<double(int)>[tam];
     
+    sequencias[0] = [](int n)->double {
+        return 1.0/pow(n, 5);
+    };
+    sequencias[1] = [](int n)->double {
+        return 1.0/(n+10000);
+    };
 
+    bool* resultados = verifica_convergencia(sequencias, tam);
+
+    for(int i = 0; i < tam; i++){
+        cout << "A serie " << i;
+        if (resultados[i]){
+            cout << " converge" << endl;
+        }else{
+            cout << " nao converge" << endl;
+        }
+        
+    }
     return 0;
 }
