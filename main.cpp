@@ -55,11 +55,11 @@ bool* verifica_convergencia(function<double(int)>* sequencias, int tam){
             somas[i] += sequencias[i](n);
         }
     }
-    cout << soma_convergente << endl;
-    cout << soma_nao_convergente << endl;
+    cout << "Serie convergente padrao: " << soma_convergente << endl;
+    cout << "Serie nao convergente padrao: " << soma_nao_convergente << endl;
 
     for (int i = 0; i < tam; i++){
-        cout<< somas[i] << endl;
+        cout << "Serie " << i << ": " << somas[i] << endl;
         if (somas[i] >= soma_nao_convergente){
             resultados[i] = false;
         }else if (somas[i] <= soma_convergente){
