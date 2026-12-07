@@ -33,13 +33,32 @@ Node* monta_arvore(string serie, int& i){
 
 }*/
 
-double sequencia_nao_convergente(int n){
+double acha_maior_constante(function<double(int)>* sequencias, int tam){
+	double maior = 0;
+	for(int i =0; i<tam ; i++){
+		double novo = sequencias[i](1);
+		if(novo > maior){
+			maior = novo;
+		}
+	}
+	return maior;
+}
+
+/*double sequencia_nao_convergente(int n){ 
     return 1.0/((n*10)+1000);
 }
 double sequencia_convergente(int n){
-    return 1.0/pow(n, 1.5);
-}
+    return 1/pow(n, 1.5);
+}*/
 bool* verifica_convergencia(function<double(int)>* sequencias, int tam){
+	double maior_constante = acha_maior_constante(sequencias, tam);
+	function<double(int)> sequencia_nao_convergente = [&maior_constante](int n)->double {
+        return maior_constante/((n*10)+1000);
+    };
+    function<double(int)> sequencia_convergente = [&maior_constante](int n)->double {
+        return maior_constante/pow(n, 1.5);
+    };
+	
     bool* resultados = new bool[tam];
     double* somas = new double[tam];
     double soma_convergente = 0;
@@ -74,7 +93,7 @@ bool* verifica_convergencia(function<double(int)>* sequencias, int tam){
 
 
 int main(){
-    int tam = 2;
+    int tam = 3;
     function<double(int)>* sequencias =  new function<double(int)>[tam];
     
     sequencias[0] = [](int n)->double {
@@ -83,6 +102,9 @@ int main(){
     sequencias[1] = [](int n)->double {
         return 1.0/(n+10000);
     };
+    sequencias[2] = [](int n)->double {
+		return 1.0/(pow(n,2) + 2);
+	};
 
     bool* resultados = verifica_convergencia(sequencias, tam);
 
